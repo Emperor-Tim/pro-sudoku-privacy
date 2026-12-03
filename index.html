@@ -4,6 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pro Sudoku Privacy Policy</title>
+<script>
+  // Send visitors to the policy in their own language, when there is one.
+  // "?lang=en" keeps the English page, which is what the language links use.
+  function pageForLanguages(languages) {
+    for (var i = 0; i < languages.length; i++) {
+      var tag = String(languages[i]).toLowerCase();
+      var base = tag.split("-")[0];
+      if (base === "en") return null;
+      if (base === "de") return "de.html";
+      if (base === "fr") return "fr.html";
+      if (base === "it") return "it.html";
+      if (base === "ja") return "ja.html";
+      if (base === "ko") return "ko.html";
+      if (base === "pt") return "pt-br.html";
+      if (base === "es") return (tag === "es" || tag === "es-es") ? "es.html" : "es-mx.html";
+      if (base === "zh" && /hant|tw|hk|mo/.test(tag)) return "zh-hant.html";
+    }
+    return null;
+  }
+  if (typeof location !== "undefined" && !/[?&]lang=en\b/.test(location.search)) {
+    var page = pageForLanguages(navigator.languages || [navigator.language || "en"]);
+    if (page) location.replace(page);
+  }
+</script>
 <style>
   :root { --bg: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --accent: #3a6ea5; }
   @media (prefers-color-scheme: dark) {
